@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NukTok Downloader Video TikTok</title>
+
+<meta name="description" content="Download video TikTok tanpa watermark dengan cepat, gratis, dan kualitas HD. Tanpa aplikasi.">
+
+<!-- OPEN GRAPH -->
+<meta property="og:title" content="NukTok Downloader Video TikTok">
+<meta property="og:description" content="Download video TikTok tanpa watermark dengan cepat, gratis, dan kualitas HD.">
+<meta property="og:image" content="https://risrfgvolfxuavpsmfjn.supabase.co/storage/v1/object/public/uploads/1775036595834-9nie1xj8.jpg">
+<meta property="og:image:secure_url" content="https://risrfgvolfxuavpsmfjn.supabase.co/storage/v1/object/public/uploads/1775036595834-9nie1xj8.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- TWITTER -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NukTok Downloader Video TikTok">
+<meta name="twitter:description" content="Download video TikTok tanpa watermark dengan cepat, gratis, dan kualitas HD.">
+<meta name="twitter:image" content="https://risrfgvolfxuavpsmfjn.supabase.co/storage/v1/object/public/uploads/1775036595834-9nie1xj8.jpg">
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+<link rel="icon" href="https://risrfgvolfxuavpsmfjn.supabase.co/storage/v1/object/public/uploads/1775036595834-9nie1xj8.jpg">
+
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+/* ✅ TOAST FINAL (TOP CENTER) */
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100%);
+  min-width: 260px;
+  max-width: 90%;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  text-align: center;
+  background: #ef4444;
+  color: white;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  transition: all 0.4s ease;
+  z-index: 9999;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast.success {
+  background: #10b981;
+}
+
+/* BODY */
+body {
+  overflow-y: auto;
+  background: #0f172a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: white;
+}
+
+.small-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #1e293b;
+  transition: 0.25s;
+}
+
+/* SVG di dalam tombol */
+.small-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: white;
+  transition: 0.25s;
+}
+
+/* hover effect */
+.small-btn:hover {
+  background: #334155;
+}
+
+.small-btn:hover svg {
+  fill: #3b82f6;
+  transform: scale(1.1);
+}
+
+/* klik effect */
+.small-btn:active {
+  transform: scale(0.9);
+}
+
+.app {
+  width:100%;
+  max-width:420px;
+  transform: translateY(-0px); /* naik sedikit saja */
+}
+
+/* CARD */
+.card {
+  background:#020617;
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+h2 {
+  text-align:center;
+  margin-bottom:15px;
+}
+
+/* INPUT */
+.input-group {
+  display:flex;
+  gap:8px;
+}
+
+input {
+  flex:1;
+  padding:12px;
+  border-radius:8px;
+  border:none;
+  outline:none;
+}
+
+.small-btn {
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  background:#1e293b;
+  color:white;
+}
+
+/* BUTTON */
+button.main {
+  width:100%;
+  margin-top:12px;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#3b82f6;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* RESULT */
+#resultBox {
+  margin-top:15px;
+  display:none;
+}
+
+video {
+  width:100%;
+  max-height:70vh;
+  object-fit:contain;
+  background:black;
+  border-radius:10px;
+}
+
+img {
+  width:100%;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+
+/* DOWNLOAD BTN */
+.download-btn {
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+  background:#10b981;
+  color:white;
+  cursor:pointer;
+}
+
+/* LOADING */
+.loading {
+  text-align:center;
+  margin-top:10px;
+}
+
+/* BACK */
+#backBtn {
+  background:#3b82f6;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 24px;
+  font-weight: 600;
+  color: white;
+}
+
+.icon-tiktok {
+  width: 28px;
+  height: 28px;
+  fill: white;
+  transition: 0.3s;
+}
+
+/* efek hover keren */
+.title:hover .icon-tiktok {
+  fill: #25F4EE; /* warna khas TikTok */
+  transform: scale(1.1);
+}
+
+/* Tombol delete icon */
+.small-btn.icon-delete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #1e293b;
+  transition: 0.25s;
+}
+
+.small-btn.icon-delete-btn svg.icon-delete {
+  width: 18px;
+  height: 18px;
+  fill: white;
+  transition: 0.25s;
+}
+
+.small-btn.icon-delete-btn:hover {
+  background: #334155;
+}
+
+.small-btn.icon-delete-btn:hover svg.icon-delete {
+  fill: #ef4444; /* warna merah untuk delete */
+  transform: scale(1.1);
+}
+
+.small-btn.icon-delete-btn:active {
+  transform: scale(0.9);
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* jarak antara svg dan teks */
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #3b82f6;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.main svg.icon-download {
+  width: 20px;
+  height: 20px;
+  fill: white;
+  transition: 0.25s;
+}
+
+.main:hover {
+  background: #2563eb;
+}
+
+.main:hover svg.icon-download {
+  fill: #fefefe;
+  transform: scale(1.1);
+}
+
+.main:active {
+  transform: scale(0.97);
+}
+
+.download-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* jarak antara SVG dan teks */
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #10b981;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.download-btn svg.icon-video {
+  width: 20px;
+  height: 20px;
+  stroke: white;
+  transition: 0.25s;
+}
+
+.download-btn:hover {
+  background: #0f9d58;
+}
+
+.download-btn:hover svg.icon-video {
+  transform: scale(1.1);
+}
+
+.download-btn:active {
+  transform: scale(0.97);
+}
+
+.reset-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* jarak antara SVG dan teks */
+  background: #ef4444;
+  color: white;
+  font-weight: bold;
+  transition: 0.25s;
+}
+
+.reset-btn svg.icon-reset {
+  width: 20px;
+  height: 20px;
+  fill: white;
+  transition: 0.25s;
+}
+
+.reset-btn:hover {
+  background: #dc2626; /* merah lebih gelap saat hover */
+}
+
+.reset-btn:hover svg.icon-reset {
+  transform: scale(1.1);
+}
+
+.reset-btn:active {
+  transform: scale(0.97);
+}
+</style>
+</head>
+
+<body>
+
+<!-- ✅ TOAST PINDAH KE LUAR -->
+<div id="toast" class="toast"></div>
+
+<div class="app">
+  <div class="card">
+<h2 class="title">
+  <svg class="icon-tiktok" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16.656 1.029c1.637-0.025 3.262-0.012 4.886-0.025 0.054 2.031 0.878 3.859 2.189 5.213c1.411 1.271 3.247 2.095 5.271 2.235v5.036c-1.912-0.048-3.71-0.489-5.331-1.247c-0.784-0.377-1.447-0.764-2.077-1.196c-0.012 3.649 0.012 7.298-0.025 10.934c-0.103 1.853-0.719 3.543-1.707 4.954c-1.652 2.366-4.328 3.919-7.371 4.011c-0.123 0.006-0.268 0.009-0.414 0.009c-1.73 0-3.347-0.482-4.725-1.319c-2.508-1.509-4.238-4.091-4.558-7.094c-0.025-0.625-0.037-1.25-0.012-1.862c0.49-4.779 4.494-8.476 9.361-8.476c0.547 0 1.083 0.047 1.604 0.136c0.025 1.849-0.050 3.699-0.050 5.548c-0.423-0.153-0.911-0.242-1.42-0.242c-1.868 0-3.457 1.194-4.045 2.861c-0.133 0.427-0.21 0.918-0.21 1.426c0 0.206 0.013 0.41 0.037 0.61c0.332 2.046 2.086 3.59 4.201 3.59c0.061 0 0.121-0.001 0.181-0.004c1.463-0.044 2.733-0.831 3.451-1.994c0.267-0.372 0.45-0.822 0.511-1.311c0.125-2.237 0.075-4.461 0.087-6.698c0.012-5.036-0.012-10.060 0.025-15.083z" />
+  </svg>
+  NukTok Downloader
+</h2>
+
+ <div id="inputSection">
+
+<div class="input-group">
+  <input id="url" placeholder="Paste link TikTok...">
+
+  <!-- Paste -->
+  <button class="small-btn" onclick="paste()">
+      <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+          <path d="M30,12H26v2h4v2h2V14A2,2,0,0,0,30,12Z"></path>
+          <rect x="30" y="18" width="2" height="6"></rect>
+          <path d="M30,30H28v2h2a2,2,0,0,0,2-2V26H30Z"></path>
+          <rect x="4" y="4" width="20" height="20" rx="2" ry="2"></rect>
+          <rect x="20" y="30" width="6" height="2"></rect>
+          <path d="M14,26H12v4a2,2,0,0,0,2,2h4V30H14Z"></path>
+          <rect x="0" y="0" width="36" height="36" fill-opacity="0"/>
+      </svg>
+  </button>
+
+  <!-- Delete / Clear -->
+  <button class="small-btn icon-delete-btn" onclick="clearInput()">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="icon-delete">
+          <path d="M17,4V5H15V4H9V5H7V4A2,2,0,0,1,9,2h6A2,2,0,0,1,17,4Z"></path>
+          <path d="M20,6H4A1,1,0,0,0,4,8H5.07l.87,12.14a2,2,0,0,0,2,1.86h8.14a2,2,0,0,0,2-1.86L18.93,8H20a1,1,0,0,0,0-2ZM13,17a1,1,0,0,1-2,0V11a1,1,0,0,1,2,0Z"></path>
+      </svg>
+  </button>
+</div>
+
+<button class="main" onclick="getData()">
+  <svg class="icon-download" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <g>
+      <g id="loop_x5F_alt3">
+        <g>
+          <path d="M28,16v2c0,1.102-0.898,2-2,2H11.996L12,16l-8,6l8,6l-0.004-4H26c3.309,0,6-2.695,6-6v-2H28z"/>
+          <path d="M4,14c0-1.105,0.898-2,2-2h14v4l7.992-6L20,4v4H6c-3.309,0-6,2.688-6,6v2h4V14z"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+  proceed to download
+</button>
+
+</div>
+
+    <div id="loading" class="loading"></div>
+
+    <div id="resultBox">
+      <div id="result"></div>
+
+<button id="mp4Btn" class="download-btn">
+  <svg class="icon-video" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M13 4H8.8C7.11984 4 6.27976 4 5.63803 4.32698C5.07354 4.6146 4.6146 5.07354 4.32698 5.63803C4 6.27976 4 7.11984 4 8.8V15.2C4 16.8802 4 17.7202 4.32698 18.362C4.6146 18.9265 5.07354 19.3854 5.63803 19.673C6.27976 20 7.11984 20 8.8 20H15.2C16.8802 20 17.7202 20 18.362 19.673C18.9265 19.3854 19.3854 18.9265 19.673 18.362C20 17.7202 20 16.8802 20 15.2V11" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M4 16L8.29289 11.7071C8.68342 11.3166 9.31658 11.3166 9.70711 11.7071L13 15M13 15L15.7929 12.2071C16.1834 11.8166 16.8166 11.8166 17.2071 12.2071L20 15M13 15L15.25 17.25" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 3V8M18 8L16 6M18 8L20 6" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  Download Video
+</button>
+<button id="backBtn" class="download-btn reset-btn">
+  <svg class="icon-reset" viewBox="0 0 1920 1920" xmlns="http://www.w3.org/2000/svg">
+    <path d="M960 0v213.333c411.627 0 746.667 334.934 746.667 746.667S1371.627 1706.667 960 1706.667 213.333 1371.733 213.333 960c0-197.013 78.4-382.507 213.334-520.747v254.08H640V106.667H53.333V320h191.04C88.64 494.08 0 720.96 0 960c0 529.28 430.613 960 960 960s960-430.72 960-960S1489.387 0 960 0" fill-rule="evenodd" fill="white"/>
+  </svg>
+  Reset
+</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let videoUrl = "", audioUrl = "", images = [];
+
+const input = document.getElementById("url");
+const resultBox = document.getElementById("resultBox");
+const resultContainer = document.getElementById("result");
+const loadingEl = document.getElementById("loading");
+const inputSection = document.getElementById("inputSection");
+let toastTimeout;
+
+/* ✅ TOAST */
+function showToast(msg, type="error") {
+  const toast = document.getElementById("toast");
+  toast.innerText = msg;
+
+  toast.className = "toast show";
+  if(type === "success") toast.classList.add("success");
+
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 5000);
+}
+
+/* LOADING */
+function loading(text) {
+  loadingEl.innerText = text;
+}
+
+/* CLEAR */
+function clearInput() {
+  input.value = "";
+}
+
+/* PASTE */
+async function paste() {
+  try {
+    if (!navigator.clipboard) throw new Error();
+    const text = await navigator.clipboard.readText();
+
+    if (!text) {
+      showToast("Clipboard kosong!", "error");
+      return;
+    }
+
+    input.value = text;
+
+  } catch {
+    showToast("Browser tidak support auto paste", "error");
+  }
+}
+
+/* GET DATA */
+async function getData() {
+  const url = input.value.trim();
+
+  if (!url || !url.includes("tiktok")) {
+    showToast("Link tidak valid!", "error");
+    return;
+  }
+
+  loading("Mengambil data...");
+
+  try {
+    const res = await fetch("https://tikwm.com/api/", {
+      method: "POST",
+      body: new URLSearchParams({ url })
+    });
+
+    const data = await res.json();
+
+    if (!data || !data.data) {
+      loading("");
+      showToast("Link tidak valid!", "error");
+      return;
+    }
+
+    resultContainer.innerHTML = "";
+    images = [];
+    videoUrl = "";
+    audioUrl = "";
+
+    resultBox.style.display = "block";
+inputSection.style.display = "none";
+
+    if (data.data.images && data.data.images.length > 0) {
+      images = data.data.images;
+
+      images.forEach(src => {
+        const img = document.createElement("img");
+        img.src = src;
+        resultContainer.appendChild(img);
+      });
+
+    } else {
+      videoUrl = data.data.hdplay || data.data.play;
+
+      if (!videoUrl) {
+        showToast("Video tidak tersedia!", "error");
+        loading("");
+        return;
+      }
+
+      const video = document.createElement("video");
+      video.src = videoUrl;
+      video.controls = true;
+      video.autoplay = true;
+      video.loop = true;
+      video.playsInline = true;
+
+      resultContainer.appendChild(video);
+    }
+
+    loading("");
+    showToast("Video berhasil dimuat", "success");
+
+  } catch {
+    loading("");
+    showToast("Terjadi error!", "error");
+  }
+}
+
+/* DOWNLOAD */
+document.getElementById("mp4Btn").onclick = async () => {
+  if (!videoUrl) {
+    showToast("Video tidak tersedia!", "error");
+    return;
+  }
+
+  try {
+    showToast("Memulai download...", "success");
+
+    const response = await fetch(videoUrl);
+    const blob = await response.blob();
+
+    const blobUrl = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = blobUrl;
+    link.download = "tiktok-video.mp4";
+    link.style.display = "none";
+
+    document.body.appendChild(link);
+    link.click();
+
+    // cleanup
+    setTimeout(() => {
+      URL.revokeObjectURL(blobUrl);
+      link.remove();
+    }, 1000);
+
+  } catch (e) {
+    showToast("Gagal download!", "error");
+  }
+};
+
+/* BACK */
+document.getElementById("backBtn").onclick = () => {
+  inputSection.style.display = "block";
+  resultBox.style.display = "none";
+  resultContainer.innerHTML = "";
+  input.value = "";
+
+  videoUrl = "";
+  audioUrl = "";
+  images = [];
+
+  loading("");
+};
+</script>
+
+</body>
+</html>
